@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "gitpulse"
+version = "1.0.0"
+description = "Beautiful terminal dashboard for git repository analytics"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [{name = "GitPulse Contributors"}]
+keywords = ["git", "analytics", "terminal", "dashboard", "cli", "rich", "visualization"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+gitpulse = "gitpulse.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/gitpulse"
+Repository = "https://github.com/yourusername/gitpulse"
+Issues = "https://github.com/yourusername/gitpulse/issues"
+
+[tool.setuptools.packages.find]
+include = ["gitpulse*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
